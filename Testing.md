@@ -1,87 +1,58 @@
-<p align="center">
-  <img src="https://webchain.network/favicon.png?8af6d267d757c99783f5d076d325b257" width="150"/>
-</p>
+# Running tests on webchaind
+All commands (unless stated otherwise) are assumed to be run from `$GOPATH/src/github.com/webchain-network/webchaind/`. You should have the latest Go installed (>= 1.8).
 
-__Webchain__ is a transparent, egalitarian, ASIC-resistant and smart contract compatible blockchain protocol, built to be mined via websites and developed with the support of the community. 
 
-:telescope: For __general information__ related to Webchain including:
-
-- [whitepaper](https://webchain.network/Webchain_white_paper.pdf)
-- protocol and interface specs
-- affiliated APIs
-- DAPP development guides
-
-### Webchaind
-The main Webchain client is called webchaind. Webchaind is a multipurpose command line tool that runs a full Webchain node. It offers three interfaces:
-
-- the [command line subcommands and options](./Command-Line-Options),
-- a [JSON-RPC](./JSON-RPC) server, and
-- an interactive [Javascript console](./JavaScript-Console).
-
-__Platforms:__ Supported Platforms are Linux and Windows. In order to install Webchaind, please visit our [Releases Page](https://github.com/webchain-network/webchaind/releases). Please consider reviewing our [Disclaimer Notice](./Disclaimer) before use.
-
-__License:__ The Webchain Core Protocol licensed under the [GNU Lesser General Public License 3.0](https://www.gnu.org/licenses/lgpl.html). All frontend client software (under [cmd](https://github.com/webchain-network/webchaind/tree/master/cmd)) is licensed under the [GNU General Public License](https://www.gnu.org/copyleft/gpl.html).
-
-By installing and running `webchaind`, you can take part in the Webchain live network and
-- mine WEB coins
-- transfer funds between addresses
-- create contracts and send transactions
-- explore block history
-- and much, much more
-
-#### Basic Use Case Documentation
-- [Managing Accounts](./Managing-Accounts)
-- [Mining](./mining)
-- [Contracts and Transactions](./Contracts-and-Transactions)
-
-#### Install dependencies and build
-Building and testing webchaind requires both Go >=1.8 and a C compiler.
-
-> [Installing Go Wiki page](./Installing-Go)
-
-Get set up:
-```bash
-# Go get it! (get it? ;-)
-go get github.com/webchain-network/webchaind/...
-
-# Install binary 'webchaind' to $GOPATH/bin:
-# Note: You can run this command from $cwd.
-# Note: Ensure $GOPATH/bin is added to your $PATH.
-go install github.com/webchain-network/webchaind/cmd/webchaind
-# Or, install all executables, including webchaind:
-go install github.com/webchain-network/webchaind/cmd/...
-
-# check it out!
-webchaind --help
+Test the full codebase locally by changing to the repository directory and running
+```shell
+go test ./...
 ```
 
-#### Testing
-See the [Testing Wiki page](./Testing) for information on unit, integration, and external tests.
-
-#### Logging
-Webchaind outputs `stderr` to the console. Output from the console can be logged or redirected:
-```
-webchaind 2>>webchaind.log
+## Integration tests
+Integration tests for Go are included in the `tests` directory and can be run with standard go testing (i.e. `go test`). To run all the integration tests simply run:
+```shell
+go test ./tests/
 ```
 
-Additionally, you may can use `--log-dir=PATH` to specify a directly in which webchaind will write it's logs to a timestamped file.
+Run a specific module with:
+```shell
+go test ./core/...
+```
 
-You can also use `webchaind attach` to begin a Javascript console session with an already-running instance of webchaind; just use a second terminal.
+Or a specific test file:
+```shell
+go test ./core/config_test.go
+```
 
-#### Further
-- If you're integrating another application or service with webchaind:
-    + [Management API](./Management-APIs)
-    + [JSON-RPC](./JSON-RPC)
-    + [Contracts and Transactions](https://github.com/ethereumproject/wiki/wiki/Contracts-and-Transactions)
-- Interested in working with some associated packages?
-    + [P2P](./Peer-To-Peer)
+### Bats
+Webchain uses [sstephenson/bats: Bash Automated Testing System](sstephenson/bats: Bash Automated Testing System) to test command line integration.
 
-### Issues and Support
+Run the bats tests with:
+```shell
+cd $GOPATH/src/github.com/webchain-network/webchaind/
+bats cmd/webchaind
+```
 
-Please browse our [FAQ Wiki page](./FAQ) to see if there's already an answer to your question. If there isn't, please file an issue or get [in touch with us on Discord](https://discordapp.com/channels/443461070133133333/)
+#### VM
+[VM Test wiki](https://github.com/webchain-network/webchaind/tree/master/tests/files/VMTests)
+```shell
+go test ./tests/vm_test.go
+```
 
-#### Reporting
+#### State
+[State Test wiki](https://github.com/webchain-network/webchaind/tree/master/tests/files/StateTests)
+```shell
+go test ./tests/state_test.go
+```
 
-Security issues are best sent to 99servers@gmail.com, or shared in PM with devs on one of the Discord channels.
+#### Transaction
+[Transaction Test wiki](https://github.com/webchain-network/webchaind/tree/master/tests/files/TransactionTests)
+```shell
+go test ./tests/transaction_test.go
+```
 
-Non-sensitive bug reports are welcome on Github. Please always state the version (on master) or commit of your build (if on develop), give as much detail as possible about the situation and the anomaly that occurred. Provide logs or stacktrace if you can.
+#### Blockchain
+[Blockchain Test wiki](https://github.com/webchain-network/webchaind/tree/master/tests/files/BlockchainTests) 
+```shell
+go test ./tests/block_test.go
+```
+
