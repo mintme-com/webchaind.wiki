@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/build/images/favicon.8af6d267.png" width="150"/>
+  <img src="https://webchain.network/build/images/favicon.8af6d267.png" width="150"/>
 </p>
 
 __Webchain__ is a transparent, egalitarian, ASIC-resistant and smart contract compatible blockchain protocol, built to be mined via websites and developed with the support of the community. 
