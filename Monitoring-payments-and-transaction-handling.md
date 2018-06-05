@@ -1,6 +1,4 @@
-How to monitor addresses and send payments out immediately to a main address:
-
-You have basically two different approaches:
+To monitor addresses and send payments out immediately to a main address you have basically two different approaches:
 
 1. Do the distribution via smart contract wallet or
 2. Have a client watch your private-key controlled account and then initiate a payment
