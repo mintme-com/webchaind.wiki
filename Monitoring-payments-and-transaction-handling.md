@@ -30,18 +30,14 @@ Disadvantage:
 
 For option 2 you could use a little javascript snippet that runs, e.g. in the web3 console of webchaind (you have to unlock the accounts as well):
 
-`setInterval(function(){`
-
-  `var target = web3.webchain.accounts[10];`
-
-  `for (var account = 0; account < 10; account++) {`
-    `var balance = web3.webchain.getBalance(web3.webchain.accounts[account]);`
-
-    `if(balance > 0)`
-
-      `web3.webchain.sendTransaction({from: web3.webchain.accounts[account], to: target, value: balance});`
-  `}`
-`}, 10000);`
+`setInterval(function(){
+  var target = web3.webchain.accounts[10];
+  for (var account = 0; account < 10; account++) {
+    var balance = web3.webchain.getBalance(web3.webchain.accounts[account]);
+    if(balance > 0)
+      web3.webchain.sendTransaction({from: web3.webchain.accounts[account], to: target, value: balance});
+  }
+}, 10000);`
 
 _warning: this requires unlocking of accounts which could lead to loss of funds if someone manages to send funds somewhere else, before your script sends it to the target address_
 
