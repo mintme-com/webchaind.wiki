@@ -35,7 +35,6 @@ For option 2 you could use a little javascript snippet that runs, e.g. in the we
   `var target = web3.webchain.accounts[10];`
 
   `for (var account = 0; account < 10; account++) {`
-
     `var balance = web3.webchain.getBalance(web3.webchain.accounts[account]);`
 
     `if(balance > 0)`
