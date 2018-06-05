@@ -9,14 +9,13 @@ In detail, for 1 you could use something as simple as this:
 
 `contract relay {
    address target;
-
   function relay(address _target) {
     target = _target;
  }
    function () payable {
    target.send(msg.value);
- }
- }`
+}
+}`
 
 _warning: when this address receives tokens (e.g. ERC20) then those tokens will be locked up forever as it does not have functionality to forward those_.
 
