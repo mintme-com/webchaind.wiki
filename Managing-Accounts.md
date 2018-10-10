@@ -287,7 +287,7 @@ Print all balances with a JavaScript function:
 ```
 function checkAllBalances() {
     var totalBal = 0;
-    for (var acctNum in eth.accounts) {
+    for (var acctNum in webchain.accounts) {
         var acct = webchain.accounts[acctNum];
         var acctBal = web3.fromWei(webchain.getBalance(acct), "ether");
         totalBal += parseFloat(acctBal);
